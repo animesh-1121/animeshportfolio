@@ -1,0 +1,29 @@
+/* Layer order: the hand-written site styles sit above Tailwind's reset but below its utilities. */
+@layer theme, base, site, components, utilities;
+@import "tailwindcss";
+@import "./styles/site.css" layer(site);
+@import "./styles/additions.css" layer(site);
+@import "./styles/theme.css" layer(site);
+
+/* shadcn-style theme tokens, mapped onto the portfolio's palette */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-muted-foreground: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-muted: var(--card-muted);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--text);
+  --color-primary: var(--text);
+  --color-primary-foreground: #FFFFFF;
+  --color-ring: var(--accent);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
+}
+
+/* The site's own narrow column, in place of Tailwind's breakpoint container. */
+@utility container {
+  max-width: 860px;
+  margin-inline: auto;
+}

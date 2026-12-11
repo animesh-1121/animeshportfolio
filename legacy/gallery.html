@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Journey — Animesh Tajne</title>
+<meta name="description" content="Photos from Animesh Tajne's journey: hackathons, events, design work, mentoring and college life." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top" class="page-gallery">
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<div class="nav-wrapper">
+  <nav aria-label="Quick navigation" class="nav-capsule">
+    <span class="nav-indicator" style="transform:translateX(88px)" aria-hidden="true"></span>
+    <a class="nav-icon-btn" data-tooltip="Portfolio" href="index.html" aria-label="Portfolio">
+      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="3"/><rect height="7" rx="1.5" width="7" x="14" y="3"/><rect height="7" rx="1.5" width="7" x="14" y="14"/><rect height="7" rx="1.5" width="7" x="3" y="14"/></svg>
+    </a>
+    <a class="nav-icon-btn" data-tooltip="About Me" href="index.html#about" aria-label="About me">
+      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </a>
+    <a class="nav-icon-btn is-active" data-tooltip="Journey" href="gallery.html" aria-label="Journey gallery" aria-current="page">
+      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </a>
+  </nav>
+</div>
+
+<main class="container gallery-container">
+  <header class="gallery-hero">
+    <a class="back-link" href="index.html">← back to portfolio</a>
+    <h1 class="hero-title" id="hero-title">The <span class="hl hl-orange">journey</span> so far, one frame at a time.</h1>
+    <p class="header-meta reveal">Hackathon nights, posters, mentoring sessions and everything in between.</p>
+    <div class="gallery-meta reveal" id="gallery-meta"></div>
+  </header>
+
+  <div class="spin-stage" id="spin-stage" tabindex="0" aria-label="Photo carousel. Drag, or use the arrow keys, to spin.">
+    <div class="spin-ring" id="spin-ring"></div>
+  </div>
+  <p class="spin-hint" aria-hidden="true">⇆ DRAG TO SPIN · CLICK TO OPEN</p>
+
+  <div class="gallery-toolbar">
+    <div class="filter-row" role="group" aria-label="Filter photos" id="gallery-filters"></div>
+    <div class="view-toggle" role="group" aria-label="Layout">
+      <button class="filter-pill" aria-pressed="true" data-view="timeline" type="button">Timeline</button>
+      <button class="filter-pill" aria-pressed="false" data-view="grid" type="button">Grid</button>
+    </div>
+  </div>
+
+  <div id="gallery-root"></div>
+  <p class="gallery-empty" id="gallery-empty" hidden>No photos with this tag yet.</p>
+
+  <section class="cta-block reveal" aria-label="Contact" style="margin-top:72px;">
+    <div class="cta-eyebrow">// next frame</div>
+    <h2 class="cta-title">Want to be in the<br/><span>next photo?</span></h2>
+    <a class="magnetic" id="magnetic" href="mailto:work.animeshtajne@gmail.com">Let's build something <span aria-hidden="true">→</span></a>
+  </section>
+
+  <footer>
+    <div><span style="font-weight:600;">Animesh Tajne</span><span style="color:var(--text-muted);margin-left:8px;font-size:12.5px;">journey</span></div>
+    <div class="footer-links">
+      <a href="index.html">Portfolio</a>
+      <a href="https://github.com/animesh-1121" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/animesh-tajne" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo">←</button>
+  <figure class="lb-figure">
+    <img id="lb-img" alt="" />
+    <figcaption>
+      <div class="lb-top"><span id="lb-title"></span><span class="lb-count" id="lb-count"></span></div>
+      <div class="lb-sub" id="lb-sub"></div>
+      <p class="lb-note" id="lb-note"></p>
+    </figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo">→</button>
+</div>
+
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<script src="gallery-data.js"></script>
+<script src="gallery.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

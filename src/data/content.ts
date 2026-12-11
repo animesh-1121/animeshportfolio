@@ -1,0 +1,190 @@
+// All the portfolio's copy and facts in one place. Edit here; the sections read from it.
+import { Camera, Cpu, Flame, Rocket, Sparkles, type LucideIcon } from "lucide-react"
+import type { TimelineGraphic } from "@/components/ui/timeline-graphics"
+import type { TimelineItem } from "@/components/ui/timeline-01"
+
+export const EMAIL = "work.animeshtajne@gmail.com"
+
+export const techRowA: [string, string][] = [
+  ["Python", "#3776AB"], ["FastAPI", "#009688"], ["PyTorch", "#EE4C2C"], ["Gemini", "#4285F4"], ["OpenAI API", "#111"],
+  ["Claude", "#D97706"], ["WebSockets", "#8B5CF6"], ["AWS", "#FF9900"], ["Node.js", "#539E43"], ["Git", "#F05032"],
+]
+export const techRowB: [string, string][] = [
+  ["PostgreSQL", "#336791"], ["MySQL", "#00758F"], ["Data Pipelines", "#6366F1"], ["MLOps", "#0D9488"], ["NLP", "#A855F7"],
+  ["Figma", "#F24E1E"], ["Docker", "#2496ED"], ["Streamlit", "#FF4B4B"], ["asyncio", "#10B981"],
+  ["Mixture-of-Agents", "#EC4899"], ["CNNs", "#0EA5E9"], ["Prompt Engineering", "#F59E0B"],
+]
+
+export type Filter = "all" | "agents" | "llm" | "nlp" | "vision" | "web"
+export const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" }, { id: "agents", label: "Agents" }, { id: "llm", label: "LLMs" },
+  { id: "nlp", label: "NLP & Data" }, { id: "vision", label: "Vision" }, { id: "web", label: "Full-stack" },
+]
+
+const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=70`
+const GH = "https://github.com/animesh-1121/"
+
+/**
+ * Every project, ordered for a recruiter skimming the page: live demos and award winners in AI first, then the
+ * strongest technical builds, then smaller tools. `live` and `repo` both show on the card when a project has them.
+ */
+export type Project = {
+  name: string; subtitle: string; badge: string; desc: string; stack: string[]
+  live?: string; repo?: string; image: string; tags: Filter[]
+}
+export const projects: Project[] = [
+  { name: "Scanalyze", subtitle: "Agentic radiology AI", badge: "Live demo", desc: "Analyses X-ray, CT and MRI scans with deep learning: CNN anomaly detection and segmentation, then an auto-generated diagnostic report.", stack: ["PyTorch", "CNN", "Agents"], live: "https://scanalyze-byte-me.vercel.app", repo: GH + "Scanalyze_ByteMe", image: img("photo-1559757175-5700dde675bc"), tags: ["vision"] },
+  { name: "SkyCoPilot", subtitle: "AI co-pilot for airline operations", badge: "🏆 TECHELONS winner", desc: "Human-in-the-loop AI that helps airline ops teams recover from disruptions, crew sickness and fatigue-risk (FDTL) limits.", stack: ["Gemini 2.5 Flash", "Agents"], repo: GH + "SkyCopilot---Final-", image: img("photo-1436491865332-7a61a109cc05"), tags: ["agents", "llm"] },
+  { name: "Council Chambers", subtitle: "Mixture-of-Agents orchestration", badge: "Live demo", desc: "LLMs run in parallel with asyncio, critique each other adversarially and survive rate limits through fault-tolerant middleware.", stack: ["asyncio", "FastAPI", "LLMs"], live: "https://adversarialnexuscouncilofagents.vercel.app", repo: GH + "The-Adversarial-Nexus-Council-of-Agents-", image: img("photo-1677442136019-21780ecad995"), tags: ["agents", "llm"] },
+  { name: "SatQuery AI", subtitle: "Vision-language for satellite imagery", badge: "Remote sensing", desc: "Visual Q&A over satellite images, bi-temporal change detection with a Siamese RemoteCLIP model, and optical-SAR fusion.", stack: ["RemoteCLIP", "FastAPI"], repo: GH + "satquery-ai-", image: img("photo-1446776811953-b23d57bd21aa"), tags: ["vision", "llm"] },
+  { name: "SyncAI", subtitle: "Real-time AI orchestration engine", badge: "Real-time agents", desc: "FastAPI + WebSockets engine with Gemma 2 / Gemini workflows and a 128-d vector memory, handling 10K+ events per session.", stack: ["FastAPI", "WebSockets", "Gemini"], repo: GH + "syncAI-geema-", image: img("photo-1558494949-ef010cbdcc31"), tags: ["agents", "llm"] },
+  { name: "Janvaani", subtitle: "Civic issue reporting platform", badge: "🏆 Engineering India Day", desc: "Citizens report potholes, garbage and drainage issues in real time. I built the APIs and database integration.", stack: ["REST APIs", "Database"], repo: GH + "JanvaaniApp-final", image: img("photo-1477959858617-67f85cf4f1df"), tags: ["web"] },
+  { name: "RiskLens", subtitle: "Product-risk mining from app reviews", badge: "NLP", desc: "Mines thousands of app reviews for emerging product risks with sentiment, topic modelling and a custom risk score.", stack: ["NLP", "Dashboards"], repo: GH + "RiskLens-NLP-Zerodha-reviews", image: img("photo-1551288049-bebda4e38f71"), tags: ["nlp"] },
+  { name: "Narrative Checker", subtitle: "Story consistency with NLI", badge: "NLI", desc: "Checks character backstories against 100k-word novels as a Natural Language Inference problem.", stack: ["Pathway", "RoBERTa"], repo: GH + "narrative_checker-NLI-KDSH-", image: img("photo-1481627834876-b7833e8f5570"), tags: ["nlp", "llm"] },
+  { name: "Influencer ROI Predictor", subtitle: "ML for campaign ROI and risk", badge: "Live demo", desc: "Predicts influencer-campaign ROI and risk with ML, plus AI-powered recommendations.", stack: ["ML", "SaaS"], live: "https://influencer-marketing-roi-prediction.vercel.app", image: img("photo-1611162617213-7d7a39e9b1d7"), tags: ["web"] },
+  { name: "PdfGPT", subtitle: "Chat with any PDF", badge: "RAG", desc: "Upload a PDF and chat with it, powered by semantic embeddings and retrieval.", stack: ["Embeddings", "RAG"], repo: GH + "pdfgpt", image: img("photo-1450101499163-c8848c66ca85"), tags: ["llm", "nlp"] },
+]
+
+export const wins: { rank: string; gold?: boolean; wide?: boolean; title: string; meta: string; tags: string[] }[] = [
+  { rank: "#1", gold: true, title: "TECHELONS 2026", meta: "National-level · ₹20,000 · team lead", tags: ["SkyCoPilot", "Industry 5.0", "Team Crack Jack"] },
+  { rank: "#1", gold: true, title: "BIT–Tadoba Hackathon 2025", meta: "Winners · ₹50,000 · ML model", tags: ["Team CRAZY"] },
+  { rank: "#1", gold: true, title: "Engineering India Day Expo 2025", meta: "Internal SIH · 1st of 30 finalists (150+ teams) · ₹5,000", tags: ["Janvaani", "Team UNDERDOGS"] },
+  { rank: "#3", title: "HackGenX 24-hour Hackathon", meta: "2nd runner-up · ₹25,000 · Amravati", tags: ["Premedix — AI hospital asset management", "Team ByteMe"] },
+]
+
+export const experience: TimelineItem[] = [
+  { company: "Adrix", title: "Founder", period: "Jan 2026 – present", icon: Rocket, accent: "#7C6CF6", graphic: "growth",
+    description: "Founded and lead an AI-driven agency with a team of 7–8, building websites, custom software and AI ads. Grew 3 YouTube channels past 100K subscribers and monetized them within 3 months, took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients across solar, travel, real estate and local businesses in Nagpur and across India.",
+    technologies: ["AI content & ads", "Websites", "Custom software", "Team of 7–8"] },
+  { company: "Wooferzz Innovation", title: "AI Prompt Engineering Intern · Team Lead", period: "Apr – Jul 2026", icon: Sparkles, accent: "#2B59FF", graphic: "prompt",
+    description: "Led the AI prompt engineering team. Generated 50+ AI marketing creatives, cutting content creation time by 40%, and improved website SEO performance by 49% through AI content and keyword alignment.",
+    technologies: ["50+ creatives", "−40% time", "+49% SEO", "Prompt workflows"] },
+]
+
+/** Campus leadership, event work and volunteering: shown apart from paid work. */
+export type LeadershipItem = {
+  org: string; role: string; kind: string; period: string; icon: LucideIcon; accent: string; graphic: TimelineGraphic
+  description: string; tags: string[]
+}
+export const leadership: LeadershipItem[] = [
+  { org: "Ignite Forum · CSBS department", role: "President", kind: "Department forum", period: "Oct 2026 – present", icon: Flame, accent: "#F97316", graphic: "broadcast",
+    description: "Leading the department forum's technical events and student community. Before that, a media member (Aug 2025 – Nov 2026): posters, reels, event shoots, and content head for the department magazine FLAIR Vol. 1.",
+    tags: ["Leadership", "Events", "Photo & video"] },
+  { org: "HacKronyX", role: "Media Assistant", kind: "Hackathon event", period: "Apr – Jun 2025", icon: Camera, accent: "#EC4899", graphic: "camera",
+    description: "Visual content, event coverage and social storytelling for a national-level hackathon presented by CacheClan and HackWithIndia.",
+    tags: ["Posters", "Social", "Event coverage"] },
+  { org: "Vijnana Bharati (VIBHA)", role: "Student Volunteer", kind: "Volunteering", period: "Aug 2025 – present", icon: Cpu, accent: "#10B981", graphic: "circuit",
+    description: "Taken 10+ hands-on STEM sessions for grades 6–10 at the Atal Tinkering Lab, New English High School: LEDs, breadboards, 7-segment displays and real-time clock modules.",
+    tags: ["10+ sessions", "STEM", "Mentoring"] },
+]
+
+export const education = {
+  school: "St. Vincent Pallotti College of Engineering & Technology",
+  place: "Nagpur",
+  degree: "B.Tech, Computer Science and Business Systems (CSBS)",
+  minor: "Minor in Data Science",
+  period: "2024 – 2028",
+  cgpa: 8.82,
+  highlights: ["4x hackathon podium", "10+ hackathon finals", "President, Ignite Forum", "Data Science minor"],
+}
+
+const u = (id: string, w = 900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`
+
+/** Adrix client results, shown as Reading Morph Cards. */
+export const caseStudies = [
+  {
+    title: "pnx.services",
+    by: "Instagram · AI content & lead gen",
+    images: [u("1509391366360-2e959784a276"), u("1508514177221-188b1cf16e9d"), u("1497440001374-f26997328c1b")],
+    synopsis: "AI-generated reels and ad creatives for pnx.services. The content took the page past 300K views in 7 days and brought in leads.",
+    stats: [{ v: "300K+", l: "Views" }, { v: "7 days", l: "Timeframe" }, { v: "IG", l: "Channel" }],
+  },
+  {
+    title: "Agriculture creator",
+    by: "YouTube · 3 channels",
+    images: [u("1500382017468-9049fed747ef"), u("1625246333195-78d9c38ad449"), u("1592982537447-7440770cbfc9")],
+    synopsis: "Three agriculture YouTube channels created and run with AI-generated content and automated workflows. Together they passed 100K subscribers and were monetized within 3 months.",
+    stats: [{ v: "100K+", l: "Subscribers" }, { v: "3", l: "Channels" }, { v: "3 mo", l: "To monetize" }],
+  },
+  {
+    title: "Nursing course website",
+    by: "Web platform · edtech client",
+    images: [u("1501504905252-473c47e087f8"), u("1434030216411-0b793f4b4173"), u("1513258496099-48168024aec0")],
+    synopsis: "A nursing course website built end to end for an edtech client. It now has 900+ users.",
+    stats: [{ v: "900+", l: "Users" }, { v: "Full", l: "Build" }, { v: "Live", l: "Status" }],
+  },
+]
+
+export const services = [
+  { num: "01 / Speciality", title: "AI content ads", text: "AI-generated ad videos and creatives built on creative strategy, storytelling and professional editing.", tags: ["AI video", "Ad creatives", "Storytelling"], icon: "✦", color: "#8A7BFF" },
+  { num: "02 / Film", title: "Video editing & content", text: "Visual storytelling for digital platforms, from short-form reels to brand pieces.", tags: ["Reels", "Editing", "Shoots"], icon: "▶", color: "#6EE7FF" },
+  { num: "03 / Brand", title: "Graphic design & branding", text: "Identities and visuals that make brands stand out.", tags: ["Identity", "Posters", "Social"], icon: "◎", color: "#FF8FA3" },
+  { num: "04 / Web", title: "Web development", text: "Modern, fast websites and platforms, like a nursing course website with 900+ users.", tags: ["Websites", "Platforms", "UX/UI"], icon: "▤", color: "#B26BFF" },
+  { num: "05 / Growth", title: "SEO & digital marketing", text: "Strategies that strengthen online presence and compound organic reach.", tags: ["SEO", "Content", "Campaigns"], icon: "⌕", color: "#C6FF3D" },
+  { num: "06 / Build", title: "Custom software", text: "Tailored digital solutions for businesses, backed by AI and data engineering know-how.", tags: ["Backend", "AI integration", "Automation"], icon: "⚙", color: "#FFB86B" },
+]
+
+const CERTS = "https://www.linkedin.com/in/animesh-tajne/details/certifications/"
+
+/** Certifications, shown as Glass Folder Cards. */
+export const certFolders = [
+  {
+    label: "Google Cloud", meta: "5 skill badges", art: "aurora" as const, seed: 3, tone: "light" as const,
+    files: [
+      { name: "Prompt Design in Vertex AI", meta: "Badge", href: CERTS },
+      { name: "Gemini & Imagen apps", meta: "Badge", href: CERTS },
+      { name: "Multimodal RAG with Gemini", meta: "Badge", art: "glacier" as const, href: CERTS },
+      { name: "Vertex AI Gemini API", meta: "Badge", href: CERTS },
+      { name: "GenAI apps with Streamlit", meta: "Badge", art: "dusk" as const, href: CERTS },
+    ],
+  },
+  {
+    label: "HackerRank", meta: "3 certificates", art: "verdant" as const, seed: 7, tone: "dark" as const,
+    files: [
+      { name: "CSS (Basic)", meta: "Cert", href: CERTS },
+      { name: "Python (Basic)", meta: "Cert", href: CERTS },
+      { name: "SQL (Intermediate)", meta: "Cert", art: "verdant" as const, href: CERTS },
+    ],
+  },
+  {
+    label: "NPTEL", meta: "2 courses", art: "ember" as const, seed: 11, tone: "light" as const,
+    files: [
+      { name: "Consumer Behaviour", meta: "Course", href: CERTS },
+      { name: "Business Analytics", meta: "Course", art: "ember" as const, href: CERTS },
+    ],
+  },
+]
+
+export const chatKnowledge: Record<string, string> = {
+  "what do you build?": "Reliable data and AI systems: multi-agent orchestration (Council Chambers), aviation co-pilots (SkyCoPilot), NLP risk analytics (RiskLens) and medical imaging (Scanalyze).",
+  "ever won anything?": "Yes! Four hackathon podiums (three wins and a 2nd runner-up) from 10+ finals, including leading Team Crack Jack to 1st at TECHELONS 2026 (₹20,000) and 1st at Engineering India Day Expo 2025.",
+  "where are you based?": "Nagpur, India. Pursuing my B.Tech at St. Vincent Pallotti College of Engineering & Technology.",
+  "what is your stack?": "Python, FastAPI, SQL (PostgreSQL/MySQL), AWS, Docker, Node.js, PyTorch, data pipelines, MLOps and Gemini/LLM integration.",
+}
+
+export function answerFor(q: string) {
+  const l = q.toLowerCase().trim()
+  if (chatKnowledge[l]) return chatKnowledge[l]
+  if (/adrix|agency|marketing|brand|ads|seo|client/.test(l)) return "I founded Adrix (Jan 2026), an AI-driven agency with a team of 7–8. We grew 3 YouTube channels past 100K subs (monetized in 3 months), took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients span solar, travel, real estate and local businesses in Nagpur and across India."
+  if (/build|project|work/.test(l)) return "I build SyncAI (real-time execution engine), Council Chambers (Mixture-of-Agents consensus), SatQuery AI (satellite imagery) and Scanalyze (medical CNNs)."
+  if (/hackathon|win|award|prize/.test(l)) return "4 podiums from 10+ hackathon finals: TECHELONS 2026 (1st, ₹20k, team lead), BIT–Tadoba Hackathon 2025 (1st, ₹50k), Engineering India Day Expo 2025 (1st) and HackGenX (2nd runner-up, ₹25k)."
+  if (/stack|tech|python|language|tool/.test(l)) return "Python, FastAPI, WebSockets, PyTorch, C++, SQLite, Docker, PostgreSQL, and LLM orchestration tools."
+  if (/intern|wooferzz|job|hire|role|available/.test(l)) return "Open to Data Engineering, Backend and MLOps roles: remote or hybrid from Nagpur. Previously led the AI prompt engineering team at Wooferzz."
+  if (/where|based|location|city/.test(l)) return chatKnowledge["where are you based?"]
+  if (/college|study|cgpa|degree|university/.test(l)) return "Third-year B.Tech (CSBS) at St. Vincent Pallotti, Nagpur, with an 8.82 CGPA. I also hold Google Cloud GenAI skill badges and HackerRank SQL (Intermediate)."
+  return `Great question! I focus on agentic AI, real-time developer workflows, and medical deep learning. Reach me at ${EMAIL} for the deep dive.`
+}
+
+/*
+  JOURNEY GALLERY — how to add a photo
+  1. Drop the image into public/assets/gallery/ (jpg, png or webp; ~1600px wide is plenty)
+  2. Add an entry below. The page sorts by date and groups by year.
+     tag: hackathon, event, design, mentoring, college, work, life · featured: shown larger in the grid
+*/
+export type Photo = { src: string; title: string; date: string; place?: string; tag?: string; note?: string; featured?: boolean }
+export const gallery: Photo[] = [
+  { src: "/assets/technex-poster.png", title: "Junior Technex 3.0 poster", date: "2026-01-09", place: "St. Vincent Pallotti, Nagpur", tag: "design", note: "Event poster I designed for Junior Technex 3.0 at Pallotti.", featured: true },
+  { src: "/assets/hackathon.jpg", title: "Hackathon sprint", date: "2025-12", place: "Hackathon", tag: "hackathon", note: "Late-night build with the team — hackathon wins with the team." },
+  { src: "/assets/mentoring.jpg", title: "Mentoring at ATAL Tinkering Labs", date: "2025-09", place: "Nagpur", tag: "mentoring", note: "Teaching school students hands-on AI and IoT." },
+  { src: "/assets/workspace.jpg", title: "Where the agents get built", date: "2025-06", place: "Home desk", tag: "life", note: "My workspace and model-inference setup." },
+]

@@ -1,0 +1,54 @@
+/* ---------- Light / dark theme ----------
+   Light is the default palette in site.css. `html[data-theme="dark"]` swaps the shared variables; the rules after
+   it fix the few places that use fixed light colours. The theme is set before first paint by index.html. */
+:root { --secondary: #EAEAE3; --nav-bg: rgba(255,255,255,.85); --nav-border: rgba(0,0,0,.08); color-scheme: light; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C0C0F;
+  --card: #15151A;
+  --card-muted: #1C1C22;
+  --text: #EDEDF1;
+  --text-muted: #9B9BA6;
+  --text-soft: #C6C6CF;
+  --border: #27272F;
+  --border-strong: #3A3A45;
+  --accent: #6B8BFF;
+  --accent-soft: rgba(107,139,255,.14);
+  --secondary: #24242B;
+  --nav-bg: rgba(24,24,30,.82);
+  --nav-border: rgba(255,255,255,.09);
+}
+
+.nav-capsule { background: var(--nav-bg); border-color: var(--nav-border); }
+html[data-theme="dark"] .nav-icon-btn.is-active { color: var(--bg); }
+html[data-theme="dark"] .nav-icon-btn:hover { background: rgba(255,255,255,.08); }
+html[data-theme="dark"] .nav-icon-btn::after { background: #EDEDF1; color: #0C0C0F; }
+
+/* soft tinted chips that were tuned for a light page */
+html[data-theme="dark"] .hl-orange { background: rgba(249,115,22,.16); color: #FDBA74; }
+html[data-theme="dark"] .hl-pink { background: rgba(236,72,153,.16); color: #F9A8D4; }
+html[data-theme="dark"] .council-b3 { background: rgba(16,185,129,.14); color: #6EE7B7; border-color: rgba(16,185,129,.3); }
+html[data-theme="dark"] .proj-badge { background: rgba(245,158,11,.16); color: #FCD34D; }
+html[data-theme="dark"] .exp-stats-tag { color: var(--text-soft); }
+html[data-theme="dark"] .ld-kind { background: color-mix(in srgb, var(--tl-accent) 16%, transparent); }
+html[data-theme="dark"] .edu-card { background: linear-gradient(120deg, color-mix(in srgb, #0EA5E9 12%, var(--card)), var(--card) 55%); }
+html[data-theme="dark"] .edu-track { stroke: color-mix(in srgb, #0EA5E9 20%, var(--card)); }
+html[data-theme="dark"] .tl-art-bg { fill: color-mix(in srgb, var(--tl-accent) 12%, var(--card)); }
+html[data-theme="dark"] .ps-menu a:hover { background: var(--card-muted); }
+
+/* the theme switch: a sun / moon that turns over */
+.theme-toggle { border: 0; background: transparent; cursor: pointer; }
+.theme-toggle svg { transition: transform .5s var(--ease), opacity .3s ease; }
+.theme-toggle .ic-moon { position: absolute; }
+.theme-toggle .ic-sun { opacity: 0; transform: rotate(-90deg) scale(.6); position: absolute; }
+html[data-theme="dark"] .theme-toggle .ic-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
+html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
+
+/* switching: a circle grows from the button (View Transitions), with a plain cross-fade as the fallback */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-fading, html.theme-fading * { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }
+
+/* dark fills that read as "ink" on the light page: in dark mode use the light ink instead */
+html[data-theme="dark"] :is(.qa-avatar, .msg-bot-avatar, .chat-prompt-pill:hover, .toast-pill) { background: #EDEDF1; color: #0C0C0F; border-color: #EDEDF1; }
+html[data-theme="dark"] .ps-btn.primary { background: #EDEDF1; color: #0C0C0F; border-color: #EDEDF1; }
