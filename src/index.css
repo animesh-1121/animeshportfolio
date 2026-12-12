@@ -16,7 +16,9 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--text);
   --color-primary: var(--text);
-  --color-primary-foreground: #FFFFFF;
+  --color-primary-foreground: var(--bg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--text);
   --color-ring: var(--accent);
   --font-display: var(--display);
   --font-mono: var(--mono);

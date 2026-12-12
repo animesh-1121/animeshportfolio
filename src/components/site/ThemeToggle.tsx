@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion"
 
 type Theme = "light" | "dark"
@@ -6,25 +6,12 @@ const KEY = "theme"
 const current = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light")
 
 /**
- * Sun / moon button for the nav. The choice is saved; until someone picks one the site follows the system setting
- * (index.html applies it before first paint, so there is no flash). Where the browser supports View Transitions the
+ * Sun / moon button for the nav. The site opens in light mode; a visitor's choice is saved (index.html applies it
+ * before first paint, so there is no flash). Where the browser supports View Transitions the
  * new theme spreads out from the button in a circle; elsewhere the colours cross-fade.
  */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(current)
-
-  // follow the system setting while the visitor hasn't chosen
-  useEffect(() => {
-    const mq = matchMedia("(prefers-color-scheme: dark)")
-    const on = () => {
-      if (localStorage.getItem(KEY)) return
-      const t: Theme = mq.matches ? "dark" : "light"
-      document.documentElement.dataset.theme = t
-      setTheme(t)
-    }
-    mq.addEventListener("change", on)
-    return () => mq.removeEventListener("change", on)
-  }, [])
 
   const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "dark" ? "light" : "dark"

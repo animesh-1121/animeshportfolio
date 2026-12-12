@@ -188,3 +188,59 @@ export const gallery: Photo[] = [
   { src: "/assets/mentoring.jpg", title: "Mentoring at ATAL Tinkering Labs", date: "2025-09", place: "Nagpur", tag: "mentoring", note: "Teaching school students hands-on AI and IoT." },
   { src: "/assets/workspace.jpg", title: "Where the agents get built", date: "2025-06", place: "Home desk", tag: "life", note: "My workspace and model-inference setup." },
 ]
+
+/*
+  ASK — the "approaches" shown before each answer. Each topic lists three angles on the question with a score;
+  the highest-scoring one is picked and the answer comes from answerFor(). Scores are illustrative.
+*/
+type Angle = { id: string; title: string; note: string; score: number }
+const angles: [RegExp, Angle[]][] = [
+  [/adrix|agency|marketing|brand|ads|seo|client/, [
+    { id: "story", title: "The founder story", note: "Why I started an AI agency.", score: 74 },
+    { id: "services", title: "What we build", note: "Websites, software, AI ads.", score: 81 },
+    { id: "results", title: "Lead with results", note: "100K+ subs, 300K+ views, 900+ users.", score: 95 },
+  ]],
+  [/hackathon|win|won|award|prize|podium/, [
+    { id: "count", title: "Just the count", note: "4 podiums, 10+ finals.", score: 70 },
+    { id: "best", title: "The biggest win", note: "TECHELONS 2026, team lead.", score: 82 },
+    { id: "all", title: "Every podium", note: "Event, place and prize.", score: 94 },
+  ]],
+  [/stack|tech|python|language|tool/, [
+    { id: "ai", title: "AI and ML tools", note: "PyTorch, LLMs, agents.", score: 78 },
+    { id: "backend", title: "Backend and data", note: "FastAPI, SQL, pipelines.", score: 84 },
+    { id: "full", title: "The full stack", note: "From model to deployment.", score: 93 },
+  ]],
+  [/intern|wooferzz|job|hire|role|available|remote/, [
+    { id: "roles", title: "Roles I want", note: "Data, backend, MLOps.", score: 92 },
+    { id: "exp", title: "Past experience", note: "Wooferzz team lead.", score: 80 },
+    { id: "where", title: "Where I can work", note: "Remote or hybrid, Nagpur.", score: 76 },
+  ]],
+  [/where|based|location|city/, [
+    { id: "city", title: "City and college", note: "Nagpur, Pallotti.", score: 93 },
+    { id: "remote", title: "Remote-ready", note: "Work from anywhere.", score: 77 },
+    { id: "map", title: "On the map", note: "Central India.", score: 64 },
+  ]],
+  [/college|study|cgpa|degree|university|education/, [
+    { id: "degree", title: "Degree and CGPA", note: "B.Tech CSBS, 8.82.", score: 92 },
+    { id: "certs", title: "Certifications", note: "Google Cloud, HackerRank.", score: 79 },
+    { id: "campus", title: "Campus roles", note: "President, Ignite Forum.", score: 73 },
+  ]],
+  [/build|project|work|made/, [
+    { id: "domain", title: "Group by domain", note: "Agents, vision, NLP.", score: 94 },
+    { id: "live", title: "Live demos first", note: "Scanalyze, Council Chambers.", score: 86 },
+    { id: "wins", title: "Award winners", note: "SkyCoPilot, Janvaani.", score: 75 },
+  ]],
+]
+const fallbackAngles: Angle[] = [
+  { id: "focus", title: "What I focus on", note: "Agents, real-time, medical AI.", score: 90 },
+  { id: "projects", title: "Point to projects", note: "Show, don't tell.", score: 78 },
+  { id: "contact", title: "Talk directly", note: "Email for the deep dive.", score: 71 },
+]
+
+/** The three approaches for a question and the answer the chosen one leads to. */
+export function askPlan(q: string) {
+  const l = q.toLowerCase().trim()
+  const list = (angles.find(([re]) => re.test(l))?.[1] ?? fallbackAngles).map((a) => ({ ...a }))
+  const best = list.reduce((b, a) => (a.score > b.score ? a : b)).id
+  return { branches: list, best, answer: answerFor(q) }
+}

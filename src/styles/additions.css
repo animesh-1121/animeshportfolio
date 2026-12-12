@@ -334,3 +334,10 @@
     radial-gradient(40% 60% at 60% 100%, rgba(217,70,239,.22), transparent 70%),
     linear-gradient(160deg, #15102A, #0B0914 60%, #07060D); }
 .axh-cover img { width: min(58cqw, 100cqh, 320px); height: auto; filter: drop-shadow(0 0 30px rgba(124,108,246,.45)); }
+
+/* ---------- Ask: branching reasoning chat ---------- */
+.ask-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ask-pills .chat-prompt-pill:disabled { opacity: .45; cursor: default; }
+.ask-stage { height: 480px; }
+.ask-note { margin-top: 8px; padding: 0 4px; font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+@media (max-width: 560px) { .ask-stage { height: 540px; } }
