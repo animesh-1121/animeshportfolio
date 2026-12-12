@@ -193,10 +193,10 @@ export function answerFor(q: string) {
 */
 export type Photo = { src: string; title: string; date: string; place?: string; tag?: string; note?: string; featured?: boolean }
 export const gallery: Photo[] = [
-  { src: "/assets/technex-poster.png", title: "Junior Technex 3.0 poster", date: "2026-01-09", place: "St. Vincent Pallotti, Nagpur", tag: "design", note: "Event poster I designed for Junior Technex 3.0 at Pallotti.", featured: true },
-  { src: "/assets/hackathon.jpg", title: "Hackathon sprint", date: "2025-12", place: "Hackathon", tag: "hackathon", note: "Late-night build with the team — hackathon wins with the team." },
-  { src: "/assets/mentoring.jpg", title: "Mentoring at ATAL Tinkering Labs", date: "2025-09", place: "Nagpur", tag: "mentoring", note: "Teaching school students hands-on AI and IoT." },
-  { src: "/assets/workspace.jpg", title: "Where the agents get built", date: "2025-06", place: "Home desk", tag: "life", note: "My workspace and model-inference setup." },
+  { src: "/assets/gallery/techelons-2026.webp", title: "TECHELONS 2026: 1st place", date: "2026", place: "P. R. Pote Patil College, Amravati", tag: "hackathon", featured: true, note: "Problem statement winner award (₹20,000) for SkyCoPilot, leading Team Crack Jack." },
+  { src: "/assets/gallery/eid-expo-2025.webp", title: "Engineering India Day Expo 2025: 1st place", date: "2025-09", place: "St. Vincent Pallotti, Nagpur", tag: "hackathon", note: "Team UNDERDOGS took 1st of 30 finalists (150+ teams) with Janvaani." },
+  { src: "/assets/gallery/bit-tadoba-2025.webp", title: "BIT–Tadoba Hackathon 2025: winners", date: "2025", place: "Ballarpur Institute of Technology", tag: "hackathon", featured: true, note: "Innovating for Coexistence: Team CRAZY won (₹50,000) with an ML model." },
+  { src: "/assets/gallery/hackgenx-2025.webp", title: "HackGenX: 2nd runner-up", date: "2025-04-17", place: "Sipna College of Engineering, Amravati", tag: "hackathon", note: "24-hour hackathon: Team ByteMe placed 3rd (₹25,000) with Premedix, AI hospital asset management." },
 ]
 
 /*

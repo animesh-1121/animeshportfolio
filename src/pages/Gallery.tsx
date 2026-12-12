@@ -12,7 +12,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 type P = Photo & { d: Date }
 
 const fmtDate = (p: P) => {
-  if (isNaN(+p.d)) return p.date
+  if (isNaN(+p.d) || p.date.length === 4) return p.date
   return p.date.length === 7 ? `${MONTHS[p.d.getMonth()]} ${p.d.getFullYear()}` : `${p.d.getDate()} ${MONTHS[p.d.getMonth()]} ${p.d.getFullYear()}`
 }
 
