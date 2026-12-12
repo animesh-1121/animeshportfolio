@@ -63,27 +63,27 @@ export const wins: { rank: string; gold?: boolean; wide?: boolean; title: string
 ]
 
 export const experience: TimelineItem[] = [
-  { company: "Adrix", title: "Founder", period: "Jan 2026 – present", icon: Rocket, accent: "#7C6CF6", graphic: "growth",
+  { company: "Adrix", title: "Founder", period: "Jan 2026 – present", icon: Rocket, logo: "/assets/adrix-mark.webp", accent: "#7C6CF6", graphic: "growth",
     description: "Founded and lead an AI-driven agency with a team of 7–8, building websites, custom software and AI ads. Grew two faceless farming YouTube channels (Krishi Saathi and Shetkari Gyaan) to 50K+ subscribers each, both monetised, grew the PNX Instagram page by 1,000 followers in three days (700K+ views), and built a nursing course website with 900+ users. Clients across solar, travel, real estate and local businesses in Nagpur and across India.",
     technologies: ["AI content & ads", "Websites", "Custom software", "Team of 7–8"] },
-  { company: "Wooferzz Innovation", title: "AI Prompt Engineering Intern · Team Lead", period: "Apr – Jul 2026", icon: Sparkles, accent: "#2B59FF", graphic: "prompt",
+  { company: "Wooferzz Innovation", title: "AI Prompt Engineering Intern · Team Lead", period: "Apr – Jul 2026", icon: Sparkles, logo: "/assets/wooferzz-logo.webp", accent: "#2B59FF", graphic: "prompt",
     description: "Led the AI prompt engineering team. Generated 50+ AI marketing creatives, cutting content creation time by 40%, and improved website SEO performance by 49% through AI content and keyword alignment.",
     technologies: ["50+ creatives", "−40% time", "+49% SEO", "Prompt workflows"] },
 ]
 
 /** Campus leadership, event work and volunteering: shown apart from paid work. */
 export type LeadershipItem = {
-  org: string; role: string; kind: string; period: string; icon: LucideIcon; accent: string; graphic: TimelineGraphic
+  org: string; role: string; kind: string; period: string; icon: LucideIcon; logo?: string; accent: string; graphic: TimelineGraphic
   description: string; tags: string[]
 }
 export const leadership: LeadershipItem[] = [
-  { org: "Ignite Forum · CSBS department", role: "President", kind: "Department forum", period: "Oct 2026 – present", icon: Flame, accent: "#F97316", graphic: "broadcast",
+  { org: "Ignite Forum · CSBS department", role: "President", kind: "Department forum", period: "Oct 2026 – present", icon: Flame, logo: "/assets/ignite-logo.webp", accent: "#F97316", graphic: "broadcast",
     description: "Leading the department forum's technical events and student community. Before that, a media member (Aug 2025 – Nov 2026): posters, reels, event shoots, and content head for the department magazine FLAIR Vol. 1.",
     tags: ["Leadership", "Events", "Photo & video"] },
-  { org: "HacKronyX", role: "Media Assistant", kind: "Hackathon event", period: "Apr – Jun 2025", icon: Camera, accent: "#EC4899", graphic: "camera",
+  { org: "HacKronyX", role: "Media Assistant", kind: "Hackathon event", period: "Apr – Jun 2025", icon: Camera, logo: "/assets/hackronyx-logo.webp", accent: "#EC4899", graphic: "camera",
     description: "Visual content, event coverage and social storytelling for a national-level hackathon presented by CacheClan and HackWithIndia.",
     tags: ["Posters", "Social", "Event coverage"] },
-  { org: "Vijnana Bharati (VIBHA)", role: "Student Volunteer", kind: "Volunteering", period: "Aug 2025 – present", icon: Cpu, accent: "#10B981", graphic: "circuit",
+  { org: "Vijnana Bharati (VIBHA)", role: "Student Volunteer", kind: "Volunteering", period: "Aug 2025 – present", icon: Cpu, logo: "/assets/vibha-logo.webp", accent: "#10B981", graphic: "circuit",
     description: "Taken 10+ hands-on STEM sessions for grades 6–10 at the Atal Tinkering Lab, New English High School: LEDs, breadboards, 7-segment displays and real-time clock modules.",
     tags: ["10+ sessions", "STEM", "Mentoring"] },
 ]

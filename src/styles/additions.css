@@ -364,3 +364,13 @@
 
 /* Card deal: the tinted copy of each face only renders while it's being filled. */
 [data-card][data-lit="false"] [data-tint] { display: none; }
+
+/* Company logos in the experience timeline */
+.tl-logo { background: var(--card); box-shadow: 0 0 0 1px var(--border); }
+.tl-logo[src*="adrix"] { padding: 5px; background: #0b0b14; box-shadow: none; }
+
+/* Organisation logos on the leadership cards */
+.ld-head { display: flex; align-items: center; gap: 12px; }
+.ld-logo { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--border); }
+.ld-logo[src*="ignite"], .ld-logo[src*="hackronyx"] { background: #0e1220; }
+.ld-logo[src*="vibha"] { border-radius: 50%; }

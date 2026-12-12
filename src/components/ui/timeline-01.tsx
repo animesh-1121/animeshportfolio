@@ -15,6 +15,8 @@ export type TimelineItem = {
   description: string
   technologies: string[]
   icon: ComponentType<{ className?: string }>
+  /** Optional company logo, shown in place of the icon. */
+  logo?: string
   accent: string
   graphic: TimelineGraphic
 }
@@ -53,7 +55,7 @@ export default function Timeline({ experiences }: { experiences: TimelineItem[] 
       <div className="absolute top-4 bottom-0 left-0 border-l-2 border-border" />
       <div ref={fill} className="tl-fill absolute top-4 bottom-0 -left-px w-[2px] origin-top" />
 
-      {experiences.map(({ company, description, period, technologies, title, icon: Icon, accent, graphic }) => (
+      {experiences.map(({ company, description, period, technologies, title, icon: Icon, logo, accent, graphic }) => (
         <div className="tl-item relative pb-12 pl-8 last:pb-0" key={company} style={{ "--tl-accent": accent } as CSSProperties}>
           {/* Timeline dot */}
           <div className="tl-dot absolute top-3 left-px h-3 w-3 -translate-x-1/2 rounded-full border-2 border-foreground bg-background ring-8 ring-background" />
@@ -63,9 +65,13 @@ export default function Timeline({ experiences }: { experiences: TimelineItem[] 
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 space-y-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="tl-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
-                    <Icon className="h-[18px] w-[18px]" />
-                  </div>
+                  {logo ? (
+                    <img className="tl-logo h-9 w-9 shrink-0 rounded-full object-contain" src={logo} alt={`${company} logo`} width={36} height={36} loading="lazy" />
+                  ) : (
+                    <div className="tl-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
+                      <Icon className="h-[18px] w-[18px]" />
+                    </div>
+                  )}
                   <span className="text-base font-medium">{company}</span>
                 </div>
                 <div>
