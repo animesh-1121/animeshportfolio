@@ -26,8 +26,8 @@ export function Adrix() {
           by="Adrix · founded by Animesh Tajne · team of 7–8"
           synopsis="An agency I founded and lead with a team of 7–8. We build websites, custom software and AI ads for clients in solar, travel, real estate and local businesses, in Nagpur and across India."
           stats={[
-            { v: "300K+", l: "IG views, 7 days" },
-            { v: "100K+", l: "YouTube subs" },
+            { v: "1K+", l: "IG followers in 3 days" },
+            { v: "50K+", l: "subs per YouTube channel" },
             { v: "900+", l: "course-site users" },
           ]}
           action={{ label: "Visit Adrix ↗", href: "https://adrix-web.vercel.app/" }}

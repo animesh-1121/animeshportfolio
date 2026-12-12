@@ -73,7 +73,7 @@ export function About() {
       <div className="about-details-grid reveal">
         <div className="about-text-card">
           <p>I build reliable, scalable systems where <strong>Data Engineering, MLOps and AI Systems</strong> meet: data pipelines, backend services and LLM integration that turn ideas into working applications. I'm in my third year at <strong>St. Vincent Pallotti College of Engineering and Technology</strong>, Nagpur (CGPA 8.82).</p>
-          <p>Alongside that I run <strong>Adrix</strong>, an agency for AI-generated content and AI ads: with a team of 7–8 we've grown two farming YouTube channels to 50K+ subscribers each, both monetised, taken an Instagram page to 300K+ views in a week and built a nursing course website with 900+ users. I also lead the <strong>Ignite Forum</strong> as president and have taken 10+ STEM sessions at an Atal Tinkering Lab with VIBHA.</p>
+          <p>Alongside that I run <strong>Adrix</strong>, an agency for AI-generated content and AI ads: with a team of 7–8 we've grown two farming YouTube channels to 50K+ subscribers each, both monetised, grown an Instagram page by 1,000 followers in three days and built a nursing course website with 900+ users. I also lead the <strong>Ignite Forum</strong> as president and have taken 10+ STEM sessions at an Atal Tinkering Lab with VIBHA.</p>
           <p>I've finished on the podium at four hackathons and reached the finals of 10+, including leading Team Crack Jack to 1st at <strong>TECHELONS 2026</strong> and 1st at <strong>Engineering India Day Expo 2025</strong>. I've also done posters, reels and event shoots for Technex, HacKronyX and FLAIR.</p>
         </div>
         <div className="location-status-card">

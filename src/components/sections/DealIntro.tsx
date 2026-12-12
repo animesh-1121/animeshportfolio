@@ -1,7 +1,7 @@
 import { CardDeal, type DealCard } from "@/components/ui/card-deal"
 
 const ITEMS = [
-  { kicker: "01 / Founder", title: "Adrix", line: "An AI agency I founded: websites, custom software and AI ads. 100K+ YouTube subscribers and 300K+ Instagram views for clients." },
+  { kicker: "01 / Founder", title: "Adrix", line: "An AI agency I founded: websites, custom software and AI ads. Two monetised YouTube channels at 50K+ subscribers each, and 1,000 Instagram followers in three days for a client." },
   { kicker: "02 / Engineer", title: "AI systems", line: "Multi-agent LLMs, vision-language models and real-time AI pipelines in FastAPI." },
   { kicker: "03 / Both sides", title: "Code × Campaigns", line: "I build the AI, then I make people care about it. An engineer who thinks like a marketer." },
   { kicker: "04 / Proof", title: "4× podium", line: "3 hackathon wins and a 2nd runner-up finish, from 10+ hackathon finals." },

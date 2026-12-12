@@ -64,7 +64,7 @@ export const wins: { rank: string; gold?: boolean; wide?: boolean; title: string
 
 export const experience: TimelineItem[] = [
   { company: "Adrix", title: "Founder", period: "Jan 2026 – present", icon: Rocket, accent: "#7C6CF6", graphic: "growth",
-    description: "Founded and lead an AI-driven agency with a team of 7–8, building websites, custom software and AI ads. Grew two faceless farming YouTube channels (Krishi Saathi and Shetkari Gyaan) to 50K+ subscribers each, both monetised, took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients across solar, travel, real estate and local businesses in Nagpur and across India.",
+    description: "Founded and lead an AI-driven agency with a team of 7–8, building websites, custom software and AI ads. Grew two faceless farming YouTube channels (Krishi Saathi and Shetkari Gyaan) to 50K+ subscribers each, both monetised, grew the PNX Instagram page by 1,000 followers in three days (700K+ views), and built a nursing course website with 900+ users. Clients across solar, travel, real estate and local businesses in Nagpur and across India.",
     technologies: ["AI content & ads", "Websites", "Custom software", "Team of 7–8"] },
   { company: "Wooferzz Innovation", title: "AI Prompt Engineering Intern · Team Lead", period: "Apr – Jul 2026", icon: Sparkles, accent: "#2B59FF", graphic: "prompt",
     description: "Led the AI prompt engineering team. Generated 50+ AI marketing creatives, cutting content creation time by 40%, and improved website SEO performance by 49% through AI content and keyword alignment.",
@@ -103,11 +103,11 @@ const u = (id: string, w = 900) => `https://images.unsplash.com/photo-${id}?w=${
 /** Adrix client results, shown as Reading Morph Cards. */
 export const caseStudies = [
   {
-    title: "pnx.services",
-    by: "Instagram · AI content & lead gen",
+    title: "PNX",
+    by: "Instagram · multi-service brand",
     images: [u("1509391366360-2e959784a276"), u("1508514177221-188b1cf16e9d"), u("1497440001374-f26997328c1b")],
-    synopsis: "AI-generated reels and ad creatives for pnx.services. The content took the page past 300K views in 7 days and brought in leads.",
-    stats: [{ v: "300K+", l: "Views" }, { v: "7 days", l: "Timeframe" }, { v: "IG", l: "Channel" }],
+    synopsis: "1,000 followers in three days: Instagram growth for a multi-service brand that also runs a solar business.",
+    stats: [{ v: "1K+", l: "Followers in 3 days" }, { v: "700K+", l: "Views on the dashboard" }, { v: "IG", l: "Channel" }],
   },
   {
     title: "Krishi Saathi & Shetkari Gyaan",
@@ -175,7 +175,7 @@ export const chatKnowledge: Record<string, string> = {
 export function answerFor(q: string) {
   const l = q.toLowerCase().trim()
   if (chatKnowledge[l]) return chatKnowledge[l]
-  if (/adrix|agency|marketing|brand|ads|seo|client/.test(l)) return "I founded Adrix (Jan 2026), an AI-driven agency with a team of 7–8. We grew two farming YouTube channels, Krishi Saathi and Shetkari Gyaan, to 50K+ subscribers each, both monetised, took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients span solar, travel, real estate and local businesses in Nagpur and across India."
+  if (/adrix|agency|marketing|brand|ads|seo|client/.test(l)) return "I founded Adrix (Jan 2026), an AI-driven agency with a team of 7–8. We grew two farming YouTube channels, Krishi Saathi and Shetkari Gyaan, to 50K+ subscribers each, both monetised, grew the PNX Instagram page by 1,000 followers in three days (700K+ views), and built a nursing course website with 900+ users. Clients span solar, travel, real estate and local businesses in Nagpur and across India."
   if (/build|project|work/.test(l)) return "I build SyncAI (real-time execution engine), Council Chambers (Mixture-of-Agents consensus), SatQuery AI (satellite imagery) and Scanalyze (medical CNNs)."
   if (/hackathon|win|award|prize/.test(l)) return "4 podiums from 10+ hackathon finals: TECHELONS 2026 (1st, ₹20k, team lead), BIT–Tadoba Hackathon 2025 (1st, ₹50k), Engineering India Day Expo 2025 (1st) and HackGenX (2nd runner-up, ₹25k)."
   if (/stack|tech|python|language|tool/.test(l)) return "Python, FastAPI, WebSockets, PyTorch, C++, SQLite, Docker, PostgreSQL, and LLM orchestration tools."
@@ -235,7 +235,7 @@ const angles: [RegExp, Angle[]][] = [
   [/adrix|agency|marketing|brand|ads|seo|client/, [
     { id: "story", title: "The founder story", note: "Why I started an AI agency.", score: 74 },
     { id: "services", title: "What we build", note: "Websites, software, AI ads.", score: 81 },
-    { id: "results", title: "Lead with results", note: "100K+ subs, 300K+ views, 900+ users.", score: 95 },
+    { id: "results", title: "Lead with results", note: "50K+ subs per channel, 1K followers in 3 days, 900+ users.", score: 95 },
   ]],
   [/hackathon|win|won|award|prize|podium/, [
     { id: "count", title: "Just the count", note: "4 podiums, 10+ finals.", score: 70 },

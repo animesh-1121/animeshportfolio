@@ -18,8 +18,8 @@ function Stats() {
   const stats: { to: number; dec?: number; suffix?: string; label: string }[] = [
     { to: 4, suffix: "×", label: "hackathon podiums" },
     { to: 8.82, dec: 2, label: "CGPA / 10" },
-    { to: 100, suffix: "K+", label: "YouTube subs grown with AI" },
-    { to: 300, suffix: "K+", label: "IG views in 7 days" },
+    { to: 50, suffix: "K+", label: "subs per YouTube channel, 2 monetised" },
+    { to: 700, suffix: "K+", label: "Instagram views for PNX" },
   ]
   return (
     <div className="stats-band reveal" id="stats" ref={ref}>
