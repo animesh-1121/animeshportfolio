@@ -645,21 +645,11 @@ body.cursor-dark .cursor-dot { background: #fff; }
 body.cursor-dark .cursor-ring { border-color: rgba(255,255,255,.5); }
 body.cursor-dark.cursor-hover .cursor-ring { background: rgba(138,123,255,.15); border-color: var(--ax-violet); }
 
-/* 3D drag-to-spin photo ring (gallery page) */
-.spin-stage { position: relative; height: 380px; perspective: 1100px; margin: 10px 0 18px; cursor: grab; touch-action: pan-y; user-select: none; }
-.spin-stage:active { cursor: grabbing; }
-.spin-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.spin-item { position: absolute; width: 210px; height: 260px; left: -105px; top: -130px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 20px 40px -18px rgba(0,0,0,.35); background: var(--card-muted); backface-visibility: hidden; }
-.spin-item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.spin-item span { position: absolute; left: 10px; bottom: 10px; right: 10px; color: #fff; font-family: var(--mono); font-size: 11px; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
-.spin-hint { text-align: center; font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); letter-spacing: .08em; margin-bottom: 36px; }
 
 @media (max-width: 768px) {
   .adrix-band { padding: 64px 16px 72px; }
   .ax-card { grid-template-columns: 1fr; padding: 24px 22px; top: calc(84px + var(--i) * 10px); }
   .ax-icon { display: none; }
-  .spin-stage { height: 300px; }
-  .spin-item { width: 150px; height: 190px; left: -75px; top: -95px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ax-card { position: relative; top: 0; }
