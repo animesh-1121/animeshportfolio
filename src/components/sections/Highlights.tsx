@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { CountUp } from "@/components/site/CountUp"
-import { techRowA, techRowB } from "@/data/content"
+import { stackGroups } from "@/data/content"
+import { StackBento } from "@/components/ui/stack-bento"
 
 function Stats() {
   const ref = useRef<HTMLDivElement>(null)
@@ -32,29 +33,11 @@ function Stats() {
   )
 }
 
-function Marquee({ items, label }: { items: [string, string][]; label?: string }) {
-  // The list is rendered twice so the CSS loop is seamless.
-  return (
-    <div className="marquee" aria-label={label} aria-hidden={label ? undefined : true}>
-      <div className="marquee-track">
-        {[0, 1].map((copy) =>
-          items.map(([name, color]) => (
-            <span className="tech-pill" key={`${copy}-${name}`} aria-hidden={copy ? true : undefined}>
-              <i style={{ background: color }} />{name}
-            </span>
-          )),
-        )}
-      </div>
-    </div>
-  )
-}
-
 export function Highlights() {
   return (
     <section aria-label="Highlights">
       <Stats />
-      <Marquee items={techRowA} label="Tech stack" />
-      <Marquee items={techRowB} />
+      <StackBento groups={stackGroups} label="what I build with" />
     </section>
   )
 }

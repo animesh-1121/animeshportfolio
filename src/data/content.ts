@@ -5,14 +5,24 @@ import type { TimelineItem } from "@/components/ui/timeline-01"
 
 export const EMAIL = "work.animeshtajne@gmail.com"
 
-export const techRowA: [string, string][] = [
-  ["Python", "#3776AB"], ["FastAPI", "#009688"], ["PyTorch", "#EE4C2C"], ["Gemini", "#4285F4"], ["OpenAI API", "#111"],
-  ["Claude", "#D97706"], ["WebSockets", "#8B5CF6"], ["AWS", "#FF9900"], ["Node.js", "#539E43"], ["Git", "#F05032"],
-]
-export const techRowB: [string, string][] = [
-  ["PostgreSQL", "#336791"], ["MySQL", "#00758F"], ["Data Pipelines", "#6366F1"], ["MLOps", "#0D9488"], ["NLP", "#A855F7"],
-  ["Figma", "#F24E1E"], ["Docker", "#2496ED"], ["Streamlit", "#FF4B4B"], ["asyncio", "#10B981"],
-  ["Mixture-of-Agents", "#EC4899"], ["CNNs", "#0EA5E9"], ["Prompt Engineering", "#F59E0B"],
+/*
+  STACK — four white cards under the stats: a title, one line and the tools.
+  `wide` cards take two thirds of the row (rows alternate wide/narrow, then narrow/wide).
+*/
+export type StackGroup = { title: string; desc: string; wide?: boolean; tools: string[] }
+export const stackGroups: StackGroup[] = [
+  { title: "AI & Machine Learning", wide: true,
+    desc: "Training and shipping models, from CNNs for medical scans to NLP risk analytics.",
+    tools: ["Python", "PyTorch", "CNNs", "NLP", "Computer Vision", "Streamlit", "MLOps"] },
+  { title: "Backend & Data",
+    desc: "Real-time APIs and the data pipelines behind them.",
+    tools: ["FastAPI", "WebSockets", "asyncio", "Node.js", "PostgreSQL", "MySQL", "Data Pipelines"] },
+  { title: "LLMs & Agents",
+    desc: "Wiring frontier models into agents that critique and agree.",
+    tools: ["Gemini", "OpenAI API", "Claude", "Mixture-of-Agents", "Prompt Engineering", "RAG"] },
+  { title: "Cloud & Tools", wide: true,
+    desc: "Deploying, versioning and designing what I build.",
+    tools: ["AWS", "Docker", "Git", "GitHub", "Linux", "Figma"] },
 ]
 
 export type Filter = "all" | "agents" | "llm" | "nlp" | "vision" | "web"
