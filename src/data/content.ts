@@ -199,6 +199,8 @@ export const gallery: Photo[] = [
   { src: "/assets/gallery/hackronyx-media-team.webp", title: "HacKronyX media team", date: "2025-06-29", place: "St. Vincent Pallotti, Nagpur", tag: "event", note: "Media Assistant for HacKronyX (Hack With India × CACHE): coverage, event shoots and social storytelling." },
   { src: "/assets/gallery/hackronyx-volunteers.webp", title: "HacKronyX organising team", date: "2025-06-29", place: "St. Vincent Pallotti, Nagpur", tag: "event", note: "The student team behind HacKronyX at Pallotti." },
   { src: "/assets/gallery/hackronyx-valedictory.webp", title: "HacKronyX valedictory ceremony", date: "2025-06-29", place: "St. Vincent Pallotti, Nagpur", tag: "event", featured: true, note: "Closing ceremony with organisers, faculty and judges." },
+  { src: "/assets/gallery/flutter-nagpur-meetup.webp", title: "Flutter Nagpur meetup", date: "2025", place: "Nagpur", tag: "community", note: "Learning in public: meeting developers and speakers at the Flutter Nagpur community meetup." },
+  { src: "/assets/gallery/iim-nagpur-visit.webp", title: "Community event at IIM Nagpur", date: "2025", place: "IIM Nagpur", tag: "community", note: "Learning in public: showing up to community events and meeting people outside the classroom." },
   { src: "/assets/gallery/hackgenx-2025.webp", title: "HackGenX: 2nd runner-up", date: "2025-04-17", place: "Sipna College of Engineering, Amravati", tag: "hackathon", note: "24-hour hackathon: Team ByteMe placed 3rd (₹25,000) with Premedix, AI hospital asset management." },
 ]
 
