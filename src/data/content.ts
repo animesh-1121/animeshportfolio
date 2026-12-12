@@ -64,7 +64,7 @@ export const wins: { rank: string; gold?: boolean; wide?: boolean; title: string
 
 export const experience: TimelineItem[] = [
   { company: "Adrix", title: "Founder", period: "Jan 2026 – present", icon: Rocket, accent: "#7C6CF6", graphic: "growth",
-    description: "Founded and lead an AI-driven agency with a team of 7–8, building websites, custom software and AI ads. Grew 3 YouTube channels past 100K subscribers and monetized them within 3 months, took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients across solar, travel, real estate and local businesses in Nagpur and across India.",
+    description: "Founded and lead an AI-driven agency with a team of 7–8, building websites, custom software and AI ads. Grew two faceless farming YouTube channels (Krishi Saathi and Shetkari Gyaan) to 50K+ subscribers each, both monetised, took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients across solar, travel, real estate and local businesses in Nagpur and across India.",
     technologies: ["AI content & ads", "Websites", "Custom software", "Team of 7–8"] },
   { company: "Wooferzz Innovation", title: "AI Prompt Engineering Intern · Team Lead", period: "Apr – Jul 2026", icon: Sparkles, accent: "#2B59FF", graphic: "prompt",
     description: "Led the AI prompt engineering team. Generated 50+ AI marketing creatives, cutting content creation time by 40%, and improved website SEO performance by 49% through AI content and keyword alignment.",
@@ -110,11 +110,11 @@ export const caseStudies = [
     stats: [{ v: "300K+", l: "Views" }, { v: "7 days", l: "Timeframe" }, { v: "IG", l: "Channel" }],
   },
   {
-    title: "Agriculture creator",
-    by: "YouTube · 3 channels",
+    title: "Krishi Saathi & Shetkari Gyaan",
+    by: "YouTube · 2 farming channels",
     images: [u("1500382017468-9049fed747ef"), u("1625246333195-78d9c38ad449"), u("1592982537447-7440770cbfc9")],
-    synopsis: "Three agriculture YouTube channels created and run with AI-generated content and automated workflows. Together they passed 100K subscribers and were monetized within 3 months.",
-    stats: [{ v: "100K+", l: "Subscribers" }, { v: "3", l: "Channels" }, { v: "3 mo", l: "To monetize" }],
+    synopsis: "Two farming channels, both monetised. Content strategy and production for two faceless YouTube channels on agriculture and AI.",
+    stats: [{ v: "50K+", l: "Subscribers per channel" }, { v: "2", l: "Channels monetised" }, { v: "YT", l: "Channel" }],
   },
   {
     title: "Nursing course website",
@@ -175,7 +175,7 @@ export const chatKnowledge: Record<string, string> = {
 export function answerFor(q: string) {
   const l = q.toLowerCase().trim()
   if (chatKnowledge[l]) return chatKnowledge[l]
-  if (/adrix|agency|marketing|brand|ads|seo|client/.test(l)) return "I founded Adrix (Jan 2026), an AI-driven agency with a team of 7–8. We grew 3 YouTube channels past 100K subs (monetized in 3 months), took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients span solar, travel, real estate and local businesses in Nagpur and across India."
+  if (/adrix|agency|marketing|brand|ads|seo|client/.test(l)) return "I founded Adrix (Jan 2026), an AI-driven agency with a team of 7–8. We grew two farming YouTube channels, Krishi Saathi and Shetkari Gyaan, to 50K+ subscribers each, both monetised, took the pnx.services Instagram page to 300K+ views in 7 days with lead generation, and built a nursing course website with 900+ users. Clients span solar, travel, real estate and local businesses in Nagpur and across India."
   if (/build|project|work/.test(l)) return "I build SyncAI (real-time execution engine), Council Chambers (Mixture-of-Agents consensus), SatQuery AI (satellite imagery) and Scanalyze (medical CNNs)."
   if (/hackathon|win|award|prize/.test(l)) return "4 podiums from 10+ hackathon finals: TECHELONS 2026 (1st, ₹20k, team lead), BIT–Tadoba Hackathon 2025 (1st, ₹50k), Engineering India Day Expo 2025 (1st) and HackGenX (2nd runner-up, ₹25k)."
   if (/stack|tech|python|language|tool/.test(l)) return "Python, FastAPI, WebSockets, PyTorch, C++, SQLite, Docker, PostgreSQL, and LLM orchestration tools."

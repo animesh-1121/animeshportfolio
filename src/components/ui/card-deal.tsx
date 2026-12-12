@@ -37,7 +37,7 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24; // strips per card, so the curl reads as one smooth bend
+const SEG = 10; // strips per card: enough for a smooth curl, few enough to stay fast (each strip redraws the whole face)
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -50,6 +50,7 @@ function Face({ card }: { card: DealCard }) {
       {/* The same face filled with the light, shown through a soft round mask anchored at the top right corner: it
         grows to fill the card and shrinks back to drain it, its edge a wide soft curve. */}
       <div
+        data-tint
         className="absolute inset-0"
         style={{
           ["--deal-bg" as string]: "var(--tint)",
@@ -283,7 +284,8 @@ export function CardDeal({
         const inner = bend / HALF;
         const outer = (bend * 0.08) / HALF;
         const flat = bend < 0.25;
-        (el.children[0] as HTMLElement).style.visibility = flat ? "hidden" : "";
+        // display (not visibility), so the hidden strips drop out of rendering entirely
+        (el.children[0] as HTMLElement).style.display = flat ? "none" : "";
         (el.children[1] as HTMLElement).style.visibility = flat ? "" : "hidden";
         el.style.setProperty("--r", (s < 0 ? inner : outer).toFixed(3));
         el.style.setProperty("--l", (s < 0 ? outer : inner).toFixed(3));
@@ -296,13 +298,12 @@ export function CardDeal({
         // Tinted by the light in flight, and still for a beat after landing, going clean about as the next lands.
         // The light fills it from the top right corner as it rises, then drains back into that corner, white
         // coming up from the bottom left, about as the next card lands.
-        el.style.setProperty(
-          "--fill",
-          (reduced
-            ? 0
-            : smooth(clamp(t / 0.55)) * (1 - smooth(clamp((run - 0.95) / 0.4)))
-          ).toFixed(3),
-        );
+        const fill = reduced
+          ? 0
+          : smooth(clamp(t / 0.55)) * (1 - smooth(clamp((run - 0.95) / 0.4)));
+        el.style.setProperty("--fill", fill.toFixed(3));
+        // Skip drawing the masked, tinted copy while it's empty (most of the time).
+        if (el.dataset.lit !== String(fill > 0.002)) el.dataset.lit = String(fill > 0.002);
         landed += smooth(clamp((t - 0.6) / 0.4)) / n;
       });
       pane.style.setProperty("--form", landed.toFixed(3));

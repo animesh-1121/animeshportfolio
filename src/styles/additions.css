@@ -361,3 +361,6 @@
 @media (max-width: 760px) { .sb-grid { grid-template-columns: 1fr; } .sb-wide { grid-column: auto; } .sb-card { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .sb-card { opacity: 1; transform: none; transition: none; } }
 
+
+/* Card deal: the tinted copy of each face only renders while it's being filled. */
+[data-card][data-lit="false"] [data-tint] { display: none; }
