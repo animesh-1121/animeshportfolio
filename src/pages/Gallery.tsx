@@ -20,17 +20,20 @@ const fmtDate = (p: P) => {
  * was unreliable inside CSS columns: some tiles never reported as visible and stayed hidden.)
  */
 function Masonry({ children }: { children: React.ReactNode }) {
+  // Reveal state lives on the container (React-owned), not on each tile's class,
+  // so re-renders of a tile (e.g. when its image loads) can't hide it again.
   const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const show = () => el.querySelectorAll(".g-tile").forEach((t) => t.classList.add("in"))
+    const show = () => setShown(true)
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { show(); io.disconnect() } }, { threshold: 0 })
     io.observe(el)
     const fallback = setTimeout(show, 1500)
     return () => { io.disconnect(); clearTimeout(fallback) }
   }, [])
-  return <div className="g-masonry" ref={ref}>{children}</div>
+  return <div className={"g-masonry" + (shown ? " shown" : "")} ref={ref}>{children}</div>
 }
 
 function Tile({ p, idx, onOpen }: { p: P; idx: number; onOpen: () => void }) {
