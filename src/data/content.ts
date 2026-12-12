@@ -196,6 +196,9 @@ export const gallery: Photo[] = [
   { src: "/assets/gallery/techelons-2026.webp", title: "TECHELONS 2026: 1st place", date: "2026", place: "P. R. Pote Patil College, Amravati", tag: "hackathon", featured: true, note: "Problem statement winner award (₹20,000) for SkyCoPilot, leading Team Crack Jack." },
   { src: "/assets/gallery/eid-expo-2025.webp", title: "Engineering India Day Expo 2025: 1st place", date: "2025-09", place: "St. Vincent Pallotti, Nagpur", tag: "hackathon", note: "Team UNDERDOGS took 1st of 30 finalists (150+ teams) with Janvaani." },
   { src: "/assets/gallery/bit-tadoba-2025.webp", title: "BIT–Tadoba Hackathon 2025: winners", date: "2025", place: "Ballarpur Institute of Technology", tag: "hackathon", featured: true, note: "Innovating for Coexistence: Team CRAZY won (₹50,000) with an ML model." },
+  { src: "/assets/gallery/hackronyx-media-team.webp", title: "HacKronyX media team", date: "2025-06-29", place: "St. Vincent Pallotti, Nagpur", tag: "event", note: "Media Assistant for HacKronyX (Hack With India × CACHE): coverage, event shoots and social storytelling." },
+  { src: "/assets/gallery/hackronyx-volunteers.webp", title: "HacKronyX organising team", date: "2025-06-29", place: "St. Vincent Pallotti, Nagpur", tag: "event", note: "The student team behind HacKronyX at Pallotti." },
+  { src: "/assets/gallery/hackronyx-valedictory.webp", title: "HacKronyX valedictory ceremony", date: "2025-06-29", place: "St. Vincent Pallotti, Nagpur", tag: "event", featured: true, note: "Closing ceremony with organisers, faculty and judges." },
   { src: "/assets/gallery/hackgenx-2025.webp", title: "HackGenX: 2nd runner-up", date: "2025-04-17", place: "Sipna College of Engineering, Amravati", tag: "hackathon", note: "24-hour hackathon: Team ByteMe placed 3rd (₹25,000) with Premedix, AI hospital asset management." },
 ]
 
