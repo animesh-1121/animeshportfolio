@@ -85,6 +85,7 @@ export function About() {
           <div style={{ marginTop: 24, paddingTop: 14, borderTop: "1px solid var(--border)" }}>
             <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 6 }}>Open for opportunities</div>
             <a className="pill-btn primary" href={`mailto:${EMAIL}`} style={{ fontSize: 12, padding: "5px 12px", width: "100%", justifyContent: "center" }}>Get in touch</a>
+            <a className="pill-btn" href="/Animesh_Tajne_Resume.pdf" download="Animesh_Tajne_Resume.pdf" style={{ fontSize: 12, padding: "5px 12px", width: "100%", justifyContent: "center", marginTop: 8 }}>Download resume ↓</a>
           </div>
         </div>
       </div>
